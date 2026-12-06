@@ -185,7 +185,10 @@ O código experimental foi preservado na pasta docs/poc.
 ## Resultados da suíte definitiva
 
 Os dez casos de teste foram executados com sucesso
-em modo headless, utilizando o navegador Google Chrome.
+em modo headless e pela interface gráfica do Cypress,
+utilizando o navegador Google Chrome.
+
+### Execução em modo headless
 
 | Funcionalidade | Testes | Aprovados | Falhas | Duração |
 |---|---:|---:|---:|---|
@@ -193,16 +196,48 @@ em modo headless, utilizando o navegador Google Chrome.
 | Carrinho de compras | 5 | 5 | 0 | 6m 07s |
 | Total | 10 | 10 | 0 | 10m 42s |
 
-- Taxa de aprovação: 100%.
+### Execução pela interface gráfica
+
+| Funcionalidade | Testes | Aprovados | Falhas | Duração |
+|---|---:|---:|---:|---|
+| Busca de produtos | 5 | 5 | 0 | 5m 02s |
+| Carrinho de compras | 5 | 5 | 0 | 6m 48s |
+| Total | 10 | 10 | 0 | 11m 50s |
+
+### Indicadores
+
+- Taxa de aprovação nas execuções apresentadas: 100%.
 - Funcionalidades contempladas: 2.
 - Regras de negócio mapeadas: 9.
 - Casos de teste implementados: 10.
 - Verificação de sintaxe: concluída.
 - Execução em modo headless: aprovada.
-- Execução da suíte definitiva pela interface gráfica: pendente.
+- Execução pela interface gráfica: aprovada.
+- Limpeza automática do carrinho: validada.
 
-Os resultados correspondem às execuções individuais
-dos arquivos busca.cy.js e carrinho.cy.js.
+### Resiliência dos testes
+
+Durante as primeiras execuções pela interface gráfica,
+foram identificadas falhas intermitentes relacionadas
+ao tempo de carregamento das páginas.
+
+Para melhorar a estabilidade, foram realizados ajustes
+no arquivo cypress.config.js:
+
+- pageLoadTimeout de 120 segundos.
+- defaultCommandTimeout de 10 segundos.
+- Bloqueio de serviços externos de publicidade e analytics
+  por meio da configuração blockHosts.
+
+Após esses ajustes, os dez cenários foram aprovados
+pela interface gráfica, sem utilização de esperas fixas.
+
+Os resultados headless foram obtidos antes desses ajustes.
+Os resultados da interface gráfica correspondem às
+execuções posteriores à otimização.
+
+Por se tratar de um ambiente externo, não é possível
+garantir a ausência de falhas intermitentes futuras.
 
 ## Limitações
 
@@ -217,12 +252,12 @@ Não são realizadas compras ou operações de pagamento.
 
 ## Autoria
 
-Anne Izabelle
+**Anne Izabelle**
 
-Ciência da Computação — UNIESP
-
-Disciplina: Qualidade de Software
-
-Avaliação: Marco VA02 — Seleção técnica final
-
-Dezembro de 2026
+- Instituição: UNIESP
+- Curso: Ciência da Computação
+- Disciplina: Qualidade de Software
+- Professor: Angelo Dias
+- Avaliação: Marco VA02 — Seleção técnica final
+- Período: 2026.2
+- Data: Dezembro de 2026
